@@ -138,11 +138,14 @@ def upgrade() -> None:
         BEGIN
             RAISE EXCEPTION 'audit_log is append-only';
         END;
-        $$ LANGUAGE plpgsql;
-
+        $$ LANGUAGE plpgsql
+        """
+    )
+    op.execute(
+        """
         CREATE TRIGGER trg_audit_log_immutable
         BEFORE UPDATE OR DELETE ON audit_log
-        FOR EACH ROW EXECUTE FUNCTION audit_log_immutable();
+        FOR EACH ROW EXECUTE FUNCTION audit_log_immutable()
         """
     )
 
